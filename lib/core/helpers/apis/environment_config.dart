@@ -1,5 +1,5 @@
 class EnvironmentConfig {
-  static AppEnvironment environment = AppEnvironment.development;
+  static AppEnvironment environment = AppEnvironment.production;
   static String? _remoteConfigBaseUrl;
 
   static String get baseUrl => _remoteConfigBaseUrl ?? environment.baseUrl;
