@@ -1,3 +1,5 @@
+import 'package:storeus_delivery/core/helpers/functions/app_order_id.dart';
+
 class TripOrdersResponse {
   final bool success;
   final List<TripOrderData> data;
@@ -32,6 +34,7 @@ class TripOrdersResponse {
 class TripOrderData {
   final int id;
   final String salesOrder;
+  final String? appOrderId;
   final int stopOrder;
   final TripOrderCustomer? customer;
   final String? address;
@@ -53,6 +56,7 @@ class TripOrderData {
   const TripOrderData({
     required this.id,
     required this.salesOrder,
+    this.appOrderId,
     required this.stopOrder,
     this.customer,
     this.address,
@@ -76,6 +80,7 @@ class TripOrderData {
     return TripOrderData(
       id: _toNum(json['id'])?.toInt() ?? 0,
       salesOrder: json['sales_order']?.toString() ?? '',
+      appOrderId: normalizeAppOrderId(json['app_order_id']),
       stopOrder: _toNum(json['stop_order'])?.toInt() ?? 0,
       customer: json['customer'] is Map
           ? TripOrderCustomer.fromJson(
@@ -110,6 +115,7 @@ class TripOrderData {
   Map<String, dynamic> toJson() => {
     'id': id,
     'sales_order': salesOrder,
+    'app_order_id': appOrderId,
     'stop_order': stopOrder,
     'customer': customer?.toJson(),
     'address': address,

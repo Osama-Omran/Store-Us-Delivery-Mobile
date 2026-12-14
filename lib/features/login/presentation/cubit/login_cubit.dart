@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:storeus_delivery/core/helpers/apis/api_result.dart';
@@ -15,8 +16,12 @@ class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this._usecase) : super(LoginInitial());
   static LoginCubit get(BuildContext context) => BlocProvider.of(context);
 
-  TextEditingController emailController = TextEditingController(),
-      passwordController = TextEditingController();
+  TextEditingController emailController = TextEditingController(
+        text: kDebugMode ? 'amrswak@gmail.com' : null,
+      ),
+      passwordController = TextEditingController(
+        text: kDebugMode ? 'Amr@11223344' : null,
+      );
   var formKey = GlobalKey<FormState>();
 
   @override

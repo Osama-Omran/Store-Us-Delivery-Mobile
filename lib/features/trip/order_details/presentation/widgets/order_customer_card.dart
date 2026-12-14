@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:storeus_delivery/core/widgets/app_order_id_label.dart';
 import 'package:storeus_delivery/core/helpers/functions/extensions.dart';
 import 'package:storeus_delivery/core/theme/app_colors.dart';
 import 'package:storeus_delivery/core/theme/text_styles.dart';
@@ -17,11 +18,13 @@ class OrderCustomerCard extends StatelessWidget {
     required this.tripId,
     required this.orderId,
     required this.location,
+    this.appOrderId,
   });
 
   final int tripId;
   final int orderId;
   final OrderCustomerLocation location;
+  final String? appOrderId;
 
   void _showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context)
@@ -178,6 +181,8 @@ class OrderCustomerCard extends StatelessWidget {
             ),
           ),
 
+          const SizedBox(height: 9),
+          AppOrderIdLabel(appOrderId: appOrderId),
           const SizedBox(height: 9),
 
           Row(

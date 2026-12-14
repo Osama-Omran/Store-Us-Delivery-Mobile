@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:storeus_delivery/core/helpers/functions/app_order_id.dart';
 import 'package:storeus_delivery/core/theme/app_colors.dart';
 
 import '../cubit/order_details_cubit.dart';
@@ -51,6 +52,8 @@ class OrderDetailsLoadedContent extends StatelessWidget {
             tripId: tripId,
             orderId: orderId,
             location: location,
+            appOrderId: normalizeAppOrderId(order.appOrderId) ??
+                normalizeAppOrderId(collection?.appOrderId),
           ),
           if (state.locationUpdated) ...[
             const SizedBox(height: 14),

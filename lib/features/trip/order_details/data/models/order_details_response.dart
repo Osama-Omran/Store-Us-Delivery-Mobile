@@ -1,3 +1,5 @@
+import 'package:storeus_delivery/core/helpers/functions/app_order_id.dart';
+
 class OrderDetailsResponse {
   final bool success;
   final OrderDetailsData? data;
@@ -30,6 +32,7 @@ class OrderDetailsResponse {
 
 class OrderDetailsData {
   final String salesOrder;
+  final String? appOrderId;
   final OrderDetailsCustomer? customer;
   final num? originalTotal;
   final List<OrderDetailsItem> items;
@@ -39,6 +42,7 @@ class OrderDetailsData {
 
   const OrderDetailsData({
     required this.salesOrder,
+    this.appOrderId,
     this.customer,
     this.originalTotal,
     required this.items,
@@ -52,6 +56,7 @@ class OrderDetailsData {
 
     return OrderDetailsData(
       salesOrder: json['sales_order']?.toString() ?? '',
+      appOrderId: normalizeAppOrderId(json['app_order_id']),
       customer: json['customer'] is Map
           ? OrderDetailsCustomer.fromJson(
               Map<String, dynamic>.from(json['customer'] as Map),
@@ -78,6 +83,7 @@ class OrderDetailsData {
 
   Map<String, dynamic> toJson() => {
     'sales_order': salesOrder,
+    'app_order_id': appOrderId,
     'customer': customer?.toJson(),
     'original_total': originalTotal,
     'items': items.map((item) => item.toJson()).toList(),

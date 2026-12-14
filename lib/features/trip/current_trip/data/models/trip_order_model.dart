@@ -19,6 +19,7 @@ class TripOrderModel {
     required this.orderAmount,
     required this.status,
     this.apiId,
+    this.appOrderId,
     this.latitude,
     this.longitude,
     this.paymentStatus,
@@ -33,6 +34,9 @@ class TripOrderModel {
 
   // Numeric Trip Order ID from the API.
   final int? apiId;
+
+  // External Store Us app order reference; never used for API navigation.
+  final String? appOrderId;
 
   final int stopNumber;
   final String customerName;
@@ -98,6 +102,7 @@ class TripOrderModel {
     return TripOrderModel(
       id: data.salesOrder,
       apiId: data.id,
+      appOrderId: data.appOrderId,
       stopNumber: data.stopOrder,
       customerName: data.customer?.name?.trim().isNotEmpty == true
           ? data.customer!.name!

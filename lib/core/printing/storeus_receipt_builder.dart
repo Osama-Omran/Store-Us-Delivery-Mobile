@@ -1,3 +1,4 @@
+import 'package:storeus_delivery/core/helpers/functions/app_order_id.dart';
 import 'package:storeus_delivery/core/printing/usb_esc_pos_printer.dart';
 import 'package:storeus_delivery/features/trip/current_trip/data/models/trip_order_model.dart';
 import 'package:storeus_delivery/features/trip/order_details/data/models/order_details_response.dart';
@@ -24,7 +25,14 @@ class StoreusReceiptBuilder {
       const ReceiptLine('بيانات العميل', kind: 'section', bold: true),
     ];
 
-    _appendPairIfPresent(lines, 'اسم العميل', order.customer?.name);
+    final appOrderId = normalizeAppOrderId(order.appOrderId) ??
+        normalizeAppOrderId(summary?.appOrderId);
+    lines.add(ReceiptLine.pair(
+      'اسم العميل',
+      _nonBlank(order.customer?.name) ?? _nonBlank(summary?.customerName) ?? '—',
+      bold: true,
+    ));
+    lines.add(ReceiptLine.pair('رقم طلب التطبيق', appOrderId ?? '—', bold: true));
     _appendPairIfPresent(lines, 'رقم الهاتف', order.customer?.phone);
     if (order.customer?.address?.trim().isNotEmpty == true) {
       lines.add(const ReceiptLine('العنوان', kind: 'caption'));
@@ -109,7 +117,16 @@ class StoreusReceiptBuilder {
     for (var index = 0; index < sorted.length; index++) {
       final order = sorted[index];
       lines.add(ReceiptLine('${order.stopNumber}. ${order.id}', kind: 'item', bold: true, size: 23));
-      _appendPairIfPresent(lines, 'العميل', order.customerName);
+      lines.add(ReceiptLine.pair(
+        'اسم العميل',
+        _nonBlank(order.customerName) ?? '—',
+        bold: true,
+      ));
+      lines.add(ReceiptLine.pair(
+        'رقم طلب التطبيق',
+        normalizeAppOrderId(order.appOrderId) ?? '—',
+        bold: true,
+      ));
       lines.add(ReceiptLine.pair('حالة التسليم', _status(order.status)));
       lines.add(ReceiptLine.pair(
         'القيمة الأصلية',
@@ -196,6 +213,11 @@ class StoreusReceiptBuilder {
         ReceiptLine(disclaimer, kind: 'note', size: 18, align: 'center'),
         const ReceiptLine.spacer(),
       ];
+
+  static String? _nonBlank(String? value) {
+    final text = value?.trim();
+    return text == null || text.isEmpty ? null : text;
+  }
 
   static void _appendPairIfPresent(List<ReceiptLine> lines, String label, String? value) {
     if (value != null && value.trim().isNotEmpty) {

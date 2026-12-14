@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:storeus_delivery/core/widgets/app_order_id_label.dart';
 import 'package:storeus_delivery/core/printing/order_receipt_loader.dart';
 import 'package:storeus_delivery/core/printing/receipt_print_button.dart';
 import 'package:storeus_delivery/core/helpers/functions/extensions.dart';
@@ -100,6 +101,8 @@ class TripOrderCard extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                             ),
                           ),
+                          const SizedBox(height: 5),
+                          AppOrderIdLabel(appOrderId: order.appOrderId),
                         ],
                       ),
                     ),
